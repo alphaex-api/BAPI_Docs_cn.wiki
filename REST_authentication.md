@@ -1,6 +1,6 @@
 ## 安全认证
 
-目前关于apikey申请和修改，请在“账户 - API管理”页面进行相关操作。其中AccessKey为API 访问密钥，SecretKey为用户对请求进行签名的密钥（仅申请时可见）。Pro站，HADAX站以及韩国站apikey通用。
+目前关于apikey申请和修改，请在“账户 - API管理”页面进行相关操作。其中AccessKey为API 访问密钥，SecretKey为用户对请求进行签名的密钥（仅申请时可见）。
 
 * **重要提示：这两个密钥与账号安全紧密相关，无论何时都请勿向其它人透露。**
 
@@ -9,7 +9,7 @@
 基于安全考虑，除行情API 外的 API 请求都必须进行签名运算。一个合法的请求由以下几部分组成：
 
  - 方法请求地址
-   即访问服务器地址：program-api.huobi.co.kr后面跟上方法名，比如program-api.huobi.co.kr/v1/order/orders。
+   即访问服务器地址：api.huobi.pro后面跟上方法名，比如api.huobi.pro/v1/order/orders。
 
  - API 访问密钥（AccessKeyId）
    您申请的 APIKEY 中的AccessKey。
@@ -34,7 +34,7 @@
 例：
 
 ```
-https://program-api.huobi.co.kr/v1/order/orders?
+https://api.huobi.pro/v1/order/orders?
 AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx
 &SignatureMethod=HmacSHA256
 &SignatureVersion=2
@@ -54,7 +54,7 @@ API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确
 因为使用 HMAC 进行签名计算时，使用不同内容计算得到的结果会完全不同。所以在进行签名计算前，请先对请求进行规范化处理。下面以查询某订单详情请求为例进行说明
 
 ```
-https://program-api.huobi.co.kr/v1/order/orders?
+https://api.huobi.pro/v1/order/orders?
 AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx
 &SignatureMethod=HmacSHA256
 &SignatureVersion=2
