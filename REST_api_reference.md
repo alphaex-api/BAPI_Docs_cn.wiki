@@ -1,5 +1,7 @@
 # API Reference
 
+``` 请务必在header中设置user agent为 'User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.71 Safari/537.36' ```
+
 ``` symbol 规则： 基础币种+计价币种。如BTC/USDT，symbol为btcusdt；ETH/BTC， symbol为ethbtc。以此类推```
 
 
@@ -451,8 +453,8 @@ tick 说明:
 ### 公共API
 
 
-####  GET /v1/common/symbols 查询韩国站支持的所有交易对及精度
-
+####  GET /v1/common/symbols 查询Pro站支持的所有交易对及精度
+####  GET /v1/hadax/common/symbols 查询HADAX站支持的所有交易对及精度
 
  请求参数:
 (无)
@@ -472,27 +474,24 @@ tick 说明:
 ```
 /* GET /v1/common/symbols */
 {
-    "status": "ok",
-    "data": [
-        {
-            "base-currency": "ltc",
-            "quote-currency": "krw",
-            "price-precision": 8,
-            "amount-precision": 8,
-            "symbol-partition": "main"
-        },
-        {
-            "base-currency": "etc",
-            "quote-currency": "krw",
-            "price-precision": 8,
-            "amount-precision": 8,
-            "symbol-partition": "main"
-        }
-    ]
+  "status": "ok",
+  "data": [
+    {
+      "base-currency": "eth",
+      "quote-currency": "usdt",
+      "symbol": "ethusdt"
+    }
+    {
+      "base-currency": "etc",
+      "quote-currency": "usdt",
+      "symbol": "etcusdt"
+    }
+  ]
 }
 ```
 
-####  GET /v1/common/currencys 查询韩国站支持的所有币种
+####  GET /v1/common/currencys 查询Pro站支持的所有币种
+####  GET /v1/hadax/common/currencys 查询HADAX站支持的所有币种
 
  请求参数:
 
@@ -542,20 +541,20 @@ currency list
 
 ### 用户资产API
 
-####  GET /v1/account/accounts 查询当前用户的所有账户(即account-id)
+####  GET /v1/account/accounts 查询当前用户的所有账户(即account-id)，Pro站和HADAX account-id通用
 
 请求参数:
 
 无
 
-响应数据:  //**注意**：此处的返回结果里面，原来的user-id字段无意义，所以删掉。新增一个subtype字段
+响应数据:
 
 | 参数名称  | 是否必须 | 数据类型 | 描述 | 取值范围 |
 | ----- | ---- | ------ | ----- | ----  |
 | id    | true | long   | account-id |    |
 | state | true | string | 账户状态  | working：正常, lock：账户被锁定 |
 | type  | true | string | 账户类型  | spot：现货账户    |
-| subtype  | true | string | 账户子类型  |system -> 系统账户， trade -> 可用资产  frozen-> 冻结资产  clearing-> 清算子账户（系统用）|
+
 请求响应例子:
 
 ```
@@ -567,13 +566,14 @@ currency list
       "id": 100009,
       "type": "spot",
       "state": "working",
-      "subtype": "credit",
+      "user-id": 1000
     }
   ]
 }
 ```
 
-####  GET /v1/account/accounts/{account-id}/balance 查询韩国站指定账户的余额
+####  GET /v1/account/accounts/{account-id}/balance 查询Pro站指定账户的余额
+####  GET /v1/hadax/account/accounts/{account-id}/balance  查询HADAX站指定账户的余额
 
 请求参数
 
@@ -592,7 +592,7 @@ currency list
 | type  | true  | string | 账户类型  | spot：现货账户              |
 | list  | false | Array  | 子账户数组 |     |
 
-list字段说明   
+list字段说明
 
 | 参数名称   | 是否必须 | 数据类型   | 描述   | 取值范围    |
 | -------- | ---- | ------ | ---- |  ------ |
@@ -625,6 +625,21 @@ list字段说明
         "currency": "etc",
         "type": "trade",
         "balance": "499999894616.1302471000"
+      },
+      {
+        "currency": "etc",
+        "type": "frozen",
+        "balance": "9786.6783000000"
+      }
+     {
+        "currency": "eth",
+        "type": "trade",
+        "balance": "499999894616.1302471000"
+      },
+      {
+        "currency": "eth”,
+        "type": "frozen",
+        "balance": "9786.6783000000"
       }
     ],
     "user-id": 1000
@@ -634,7 +649,8 @@ list字段说明
 
 ## 交易API
 
-#### POST /v1/order/orders/place 韩国站下单
+#### POST /v1/order/orders/place Pro站下单
+#### POST /v1/hadax/order/orders/place HADAX站下单
 
 请求参数
 
@@ -690,7 +706,7 @@ list字段说明
 ```
 /* POST /v1/order/orders/{order-id}/submitcancel */
 {
-  "status": "ok",//返回OK表示撤单请求成功。订单是否撤销成功请调用订单查询接口查询该订单状态
+  "status": "ok",//注意，返回OK表示撤单请求成功。订单是否撤销成功请调用订单查询接口查询该订单状态
   "data": "59378"
 }
 ```
@@ -749,8 +765,6 @@ list字段说明
 | order-id | true | string | 订单ID，填在path中 |      |      |
 
 响应数据: 
- //**注意**：此处的返回报文，与原来相比，有三个字段发生了变更，变更如下：
-field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees->filled-fees
 
 | 参数名称     | 是否必须  | 数据类型   | 描述   | 取值范围     |
 | ----------------- | ----- | ------ | -------  | ----  |
@@ -758,9 +772,9 @@ field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees-
 | amount            | true  | string | 订单数量              |    |
 | canceled-at       | false | long   | 订单撤销时间    |     |
 | created-at        | true  | long   | 订单创建时间    |   |
-| filled-amount      | true  | string | 已成交数量    |     |
-| filled-cash-amount | true  | string | 已成交总金额     |      |
-| filled-fees        | true  | string | 已成交手续费（买入为币，卖出为钱） |     |
+| field-amount      | true  | string | 已成交数量    |     |
+| field-cash-amount | true  | string | 已成交总金额     |      |
+| field-fees        | true  | string | 已成交手续费（买入为币，卖出为钱） |     |
 | finished-at       | false | long   | 最后成交时间    |     |
 | id                | true  | long   | 订单ID    |     |
 | price             | true  | string | 订单价格       |     |
@@ -784,14 +798,16 @@ field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees-
     "price": "100.1000000000",
     "created-at": 1494901162595,
     "type": "buy-limit",
-    "filled-amount": "10.1000000000",
-    "filled-cash-amount": "1011.0100000000",
-    "filled-fees": "0.0202000000",
+    "field-amount": "10.1000000000",
+    "field-cash-amount": "1011.0100000000",
+    "field-fees": "0.0202000000",
     "finished-at": 1494901400468,
     "user-id": 1000,
     "source": "api",
     "state": "filled",
-    "canceled-at": 0
+    "canceled-at": 0,
+    "exchange": "huobi",
+    "batch": ""
   }
 }
 ```
@@ -844,12 +860,11 @@ field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees-
 
 ####  GET /v1/order/orders 查询当前委托、历史委托
 
-请求参数: //**注意：**请求参数添加字段：account-id,symbol字段变更成symbols
+请求参数:
 
 | 参数名称   | 是否必须  | 类型     | 描述   | 默认值  | 取值范围   |
 | ---------- | ----- | ------ | ------  | ---- | ----  |
-| account-id | true  | string | 账户id   |      |12345  |
-| symbols    | true  | string | 查询的交易对组合，留空表示所有交易对，多个交易对请使用 , 分隔      |      |btcusdt, bchbtc, rcneth ...  |
+| symbol     | true  | string | 交易对      |      |btcusdt, bchbtc, rcneth ...  |
 | types      | false | string | 查询的订单类型组合，使用','分割  |      | buy-market：市价买, sell-market：市价卖, buy-limit：限价买, sell-limit：限价卖 |
 | start-date | false | string | 查询开始日期, 日期格式yyyy-mm-dd |      |      |
 | end-date   | false | string | 查询结束日期, 日期格式yyyy-mm-dd |      |    |
@@ -859,10 +874,6 @@ field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees-
 | size       | false | string | 查询记录大小      |      |         |
 
 响应数据: 
- //**注意**：此处的返回报文，与原来相比，变更了三个字段的字段名，变更如下：
-三个字段名发生变更如下：
-field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees->filled-fees
-
 
 | 参数名称    | 是否必须  | 数据类型   | 描述   | 取值范围   |
 | ----------------- | ----- | ------ | ----------------- | ----  |
@@ -870,9 +881,9 @@ field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees-
 | amount            | true  | string | 订单数量    |   |
 | canceled-at       | false | long   | 订单撤销时间   |    |
 | created-at        | true  | long   | 订单创建时间   |    |
-| filled-amount      | true  | string | 已成交数量   |    |
-| filled-cash-amount | true  | string | 已成交总金额    |    |
-| filled-fees        | true  | string | 已成交手续费（买入为币，卖出为钱） |       |
+| field-amount      | true  | string | 已成交数量   |    |
+| field-cash-amount | true  | string | 已成交总金额    |    |
+| field-fees        | true  | string | 已成交手续费（买入为币，卖出为钱） |       |
 | finished-at       | false | long   | 最后成交时间    |   |
 | id                | true  | long   | 订单ID    |    |
 | price             | true  | string | 订单价格  |    |
@@ -897,14 +908,16 @@ field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees-
       "price": "100.1000000000",
       "created-at": 1494901162595,
       "type": "buy-limit",
-      "filled-amount": "10.1000000000",
-      "filled-cash-amount": "1011.0100000000",
-      "filled-fees": "0.0202000000",
+      "field-amount": "10.1000000000",
+      "field-cash-amount": "1011.0100000000",
+      "field-fees": "0.0202000000",
       "finished-at": 1494901400468,
       "user-id": 1000,
       "source": "api",
       "state": "filled",
-      "canceled-at": 0
+      "canceled-at": 0,
+      "exchange": "huobi",
+      "batch": ""
     }
   ]
 }
@@ -912,11 +925,11 @@ field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees-
 
 ####  GET /v1/order/matchresults 查询当前成交、历史成交
 
-请求参数:  //**注意：**symbol字段变更成symbols
+请求参数:
 
 | 参数名称   | 是否必须  | 类型  | 描述   | 默认值  | 取值范围    |
 | ---------- | ----- | ------ | ------ | ---- | ----------- |
-| symbols     | true  | string | 查询的交易对组合，留空表示所有交易对，多个交易对请使用 , 分隔  | btcusdt, bchbtc, rcneth ... |    |
+| symbol     | true  | string | 交易对   | btcusdt, bchbtc, rcneth ... |    |
 | types      | false | string | 查询的订单类型组合，使用','分割   |      | buy-market：市价买, sell-market：市价卖, buy-limit：限价买, sell-limit：限价卖 |
 | start-date | false | string | 查询开始日期, 日期格式yyyy-mm-dd |      |   |
 | end-date   | false | string | 查询结束日期, 日期格式yyyy-mm-dd |      |     |
@@ -1230,7 +1243,7 @@ field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees-
 
 ## 虚拟币提现API
 
-> **仅支持提现到【韩国站提币地址列表中的提币地址】**
+> **仅支持提现到【Pro站提币地址列表中的提币地址】**
 
 
 ####  POST /v1/dw/withdraw/api/create 申请提现虚拟币
@@ -1241,7 +1254,7 @@ field-amount ->filled-amount; field-cash-amount->filled-cash-amount; field-fees-
 | ---------- | ---- | ------ | ------ | ---- | ---- |
 | address | true | string   | 提现地址 |      |      |
 | amount     | true | string | 提币数量   |      |      |
-| currency | true | string | 资产类型   |   |  btc, ltc, bch, eth, etc ...(火币韩国站支持的币种) |
+| currency | true | string | 资产类型   |   |  btc, ltc, bch, eth, etc ...(火币Pro支持的币种) |
 | fee     | false | string | 转账手续费  |      |      |
 | addr-tag|false | string | 虚拟币共享地址tag，XRP特有 |  | 格式, "123"类的整数字符串|
 
