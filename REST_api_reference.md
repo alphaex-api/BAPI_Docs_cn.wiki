@@ -453,8 +453,7 @@ tick 说明:
 ### 公共API
 
 
-####  GET /v1/common/symbols 查询Pro站支持的所有交易对及精度
-####  GET /v1/hadax/common/symbols 查询HADAX站支持的所有交易对及精度
+####  GET /v1/common/symbols 查询火币韩国站币币交易支持的所有交易对及精度
 
  请求参数:
 (无)
@@ -490,8 +489,7 @@ tick 说明:
 }
 ```
 
-####  GET /v1/common/currencys 查询Pro站支持的所有币种
-####  GET /v1/hadax/common/currencys 查询HADAX站支持的所有币种
+####  GET /v1/common/currencys 查询火币韩国站币币交易支持的所有币种
 
  请求参数:
 
@@ -541,7 +539,7 @@ currency list
 
 ### 用户资产API
 
-####  GET /v1/account/accounts 查询当前用户的所有账户(即account-id)，Pro站和HADAX account-id通用
+####  GET /v1/account/accounts 查询当前用户的所有账户(即account-id)
 
 请求参数:
 
@@ -572,8 +570,7 @@ currency list
 }
 ```
 
-####  GET /v1/account/accounts/{account-id}/balance 查询Pro站指定账户的余额
-####  GET /v1/hadax/account/accounts/{account-id}/balance  查询HADAX站指定账户的余额
+####  GET /v1/account/accounts/{account-id}/balance 查询火币韩国站币币交易指定账户的余额
 
 请求参数
 
@@ -649,8 +646,7 @@ list字段说明
 
 ## 交易API
 
-#### POST /v1/order/orders/place Pro站下单
-#### POST /v1/hadax/order/orders/place HADAX站下单
+#### POST /v1/order/orders/place 火币韩国站币币交易下单
 
 请求参数
 
@@ -1243,7 +1239,7 @@ list字段说明
 
 ## 虚拟币提现API
 
-> **仅支持提现到【Pro站提币地址列表中的提币地址】**
+> **仅支持提现到【火币韩国站币币交易提币地址列表中的提币地址】**
 
 
 ####  POST /v1/dw/withdraw/api/create 申请提现虚拟币
@@ -1254,7 +1250,7 @@ list字段说明
 | ---------- | ---- | ------ | ------ | ---- | ---- |
 | address | true | string   | 提现地址 |      |      |
 | amount     | true | string | 提币数量   |      |      |
-| currency | true | string | 资产类型   |   |  btc, ltc, bch, eth, etc ...(火币Pro支持的币种) |
+| currency | true | string | 资产类型   |   |  btc, ltc, bch, eth, etc ...(火币韩国站币币交易支持的币种) |
 | fee     | false | string | 转账手续费  |      |      |
 | addr-tag|false | string | 虚拟币共享地址tag，XRP特有 |  | 格式, "123"类的整数字符串|
 
