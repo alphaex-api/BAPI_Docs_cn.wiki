@@ -44,4 +44,4 @@ windows系统命令：```ec -in privatekey.pem -pubout -out publickey.pem```
 <img width="710" alt="screen shot 2018-07-10 at 2 43 34 pm" src="https://user-images.githubusercontent.com/9877081/42493432-99189870-844f-11e8-8ea8-a6cd614a6aee.png">
 
 
-返回[API安全认证](https://github.com/alphaex-api/API_Docs/wiki/REST_authentication)获得安全认证的其他内容。
+返回[API安全认证](https://github.com/alphaex-api/BAPI_Docs_cn/wiki/REST_authentication)获得安全认证的其他内容。
