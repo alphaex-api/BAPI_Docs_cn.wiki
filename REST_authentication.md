@@ -7,7 +7,7 @@
 ### 变更过渡期：2018年7月23日 23:59:59 （GMT+8 北京时间）
 
 ## 当前状态
-目前关于apikey申请和修改，请在“账户 - API管理”页面进行相关操作。其中AccessKey为API 访问密钥，SecretKey为用户对请求进行签名的密钥（仅申请时可见）。在对有验签要求的API发出请求时，需包括Signature参数。Pro站和HADAX站apikey通用。
+目前关于apikey申请和修改，请在“账户 - API管理”页面进行相关操作。其中AccessKey为API 访问密钥，SecretKey为用户对请求进行签名的密钥（仅申请时可见）。在对有验签要求的API发出请求时，需包括Signature参数。
 
 ## 变更概要
 •	用户需自己生成Private Key和Public Key，Private Key由用户自己保存，用户需在API管理页面中提供Public Key (参见变更后细节1，2）。
