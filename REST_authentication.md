@@ -26,7 +26,7 @@
 **重要提示：密钥与账号安全紧密相关，无论何时都请勿向其它人透露
 
 ### 1.	生成Private Key和Public Key
-请参考[使用OpenSSL工具生成密钥](https://github.com/huobiapi/API-FAQ/wiki/Create_User_Keys)
+请参考[使用OpenSSL工具生成密钥](https://github.com/alphaex-api/BAPI_Docs_cn/wiki/Create_User_Keys)
 ### 2.	关联Public Key或重新创建API Key
 2.1.	用户可以在API管理通过编辑现有的API Key，关联Public Key。在过渡期到期时，如果某一API Key还没有关联Public Key，该API Key将不可用。
 2.2.	用户也可重新创建API Key。在重新创建API Key时，需提供Public Key。
