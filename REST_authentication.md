@@ -32,11 +32,11 @@
 2.2.	用户也可重新创建API Key。在重新创建API Key时，需提供Public Key。
 如下图：
 
-<img width="881" alt="screen shot 2018-07-05 at 1 06 24 pm" src="https://user-images.githubusercontent.com/9877081/42428395-05e1b5b2-8366-11e8-84cb-2f955e11ce9b.png">
+<img width="881" alt="screen shot 2018-07-05 at 1 06 24 pm" src="https://raw.githubusercontent.com/alphaex-api/BAPI_Docs_cn/master/create_public_key_1.png">
 
 创建成功后，系统返回AccessKey和SecretKey （与现有流程相同）
 
-<img width="559" alt="screen shot 2018-07-05 at 1 51 07 pm" src="https://user-images.githubusercontent.com/9877081/42428426-2998a1aa-8366-11e8-8914-5cad8e292516.png">
+<img width="559" alt="screen shot 2018-07-05 at 1 51 07 pm" src="https://raw.githubusercontent.com/alphaex-api/BAPI_Docs_cn/master/create_public_key_2.png">
 
 ### 3.	生成Signature 和 PrivateSignature
 
