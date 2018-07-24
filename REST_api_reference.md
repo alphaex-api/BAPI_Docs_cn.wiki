@@ -1394,7 +1394,7 @@ data 说明:
   "data": [
 {
     "symbol": 币种名称,
-    "volume": 成交额, 即 sum(每一笔成交价 * 该笔的成交量)
+    "volume": 成交量
   }
    //more data here
 ]
