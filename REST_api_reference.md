@@ -632,7 +632,7 @@ list字段说明
 请求响应例子:
 
 ```
-/* GET /v1/account/accounts/{account-id}/balance */
+/* GET /v2/account/accounts/{account-id}/balance */
 {
   "status": "ok",
   "data": {
