@@ -2,9 +2,8 @@
 
 支持**韩国站币币交易中**的交易对
 
-域名建议：
+域名建议：https://api-cloud.huobi.co.kr
 
-韩国站币币交易：境内服务器建议使用 api.huobipro.com
 
 常见问题请参考[FAQ](https://github.com/huobiapi/API-FAQ/wiki)
 
