@@ -3,8 +3,8 @@
 1. 访问地址
 
 火币韩国站币币交易：
-行情： https://api.huobipro.com/market
-交易： https://api.huobipro.com/v1
+行情： https://api-cloud.huobi.co.kr/market
+交易： https://api-cloud.huobi.co.kr/v1
 
 2. POST请求头信息中必须声明 Content-Type:application/json;GET请求头信息中必须声明 Content-Type:application/x-www-form-urlencoded。(汉语用户建议设置 Accept-Language:zh-cn)
 3. 所有请求参数请按照 API 说明进行参数封装。
