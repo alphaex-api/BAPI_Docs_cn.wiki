@@ -602,7 +602,7 @@ currency list
 }
 ```
 
-####  GET /v1/account/accounts/{account-id}/balance 查询火币韩国站币币交易指定账户的余额
+####  GET /v2/account/accounts/{account-id}/balance 查询火币韩国站币币交易指定账户的余额
 
 请求参数
 
