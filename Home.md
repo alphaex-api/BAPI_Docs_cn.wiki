@@ -14,7 +14,6 @@
 * [请求与订阅说明](WS_request)<br>
 * [API Reference](WS_api_reference)<br>
 * [错误代码](WS_error_code)<br>
-* [代码示例](https://github.com/huobiapi/WebSocket-API-demos)<br>
 
 # REST行情、交易API<br>
  >  **适用于 韩国站币币交易**<br>
@@ -24,5 +23,4 @@
 * [请求说明(一定要看)](REST_request)<br>
 * [API Reference](REST_api_reference)<br>
 * [错误代码](REST_error_code)<br>
-* [代码示例](https://github.com/huobiapi/REST-API-demos)<br>
 
