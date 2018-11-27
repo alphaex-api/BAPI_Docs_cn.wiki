@@ -4,8 +4,8 @@
 
 | 访问地址 | 适用站点 | 适用功能 | 适用交易对 |
 |----|----|----|----|
-| https://api.huobipro.com/market|火币韩国站  |    行情    | 火币韩国站币币交易对  |
-| https://api.huobipro.com/v1|火币韩国站  |   交易     | 同上  |
+| https://api-cloud.huobi.co.kr/market|火币韩国站  |    行情    | 火币韩国站币币交易对  |
+| https://api-cloud.huobi.co.kr/v1|火币韩国站  |   交易     | 同上  |
 
 
 通过API可以实现以下功能：
