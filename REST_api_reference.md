@@ -453,7 +453,7 @@ tick 说明:
 ### 公共API
 
 
-####  GET /v1/common/symbols 查询火币韩国站币币交易支持的所有交易对及精度
+####  GET /v2/beta/common/symbols  查询火币韩国站币币交易支持的所有交易对及精度
 
  请求参数:
 (无)
@@ -471,25 +471,34 @@ tick 说明:
  请求响应例子:
 
 ```
-/* GET /v1/common/symbols */
+/* GET /v2/beta/common/symbols */
 {
   "status": "ok",
   "data": [
     {
-      "base-currency": "eth",
-      "quote-currency": "usdt",
-      "symbol": "ethusdt"
-    }
-    {
-      "base-currency": "etc",
-      "quote-currency": "usdt",
-      "symbol": "etcusdt"
-    }
+       leverage_ratio: 3,
+       symbol_code: "btcusdt",
+       trade_price_precision: 2,
+       trade_amount_precision: 4,
+       white_enabled: false,
+       country_disabled: false,
+       trade_enabled: true,
+       fee_precision: 8,
+       trade_total_precision: 8,
+       symbol_partition: "default",
+       weight: 9998,
+       trade_open_at: 1516331647000,
+       tags: "",
+       base_currency: "btc",
+       quote_currency: "usdt",
+       state: "online",
+       display_name: "BTC/USDT"
+     }
   ]
 }
 ```
 
-####  GET /v1/common/currencys 查询火币韩国站币币交易支持的所有币种
+####  GET /v2/beta/common/currencies  查询火币韩国站币币交易支持的所有币种
 
  请求参数:
 
@@ -504,13 +513,36 @@ currency list
 请求响应例子:
 
 ```
-/* GET /v1/common/currencys */
+/* GET /v2/beta/common/currencies */
 {
   "status": "ok",
   "data": [
-    "usdt",
-    "eth",
-    "etc"
+   {
+		currency_addr_with_tag: false,
+		fast_confirms: 1,
+		safe_confirms: 6,
+		withdraw_precision: 8,
+		deposit_min_amount: "0.001",
+		visible: true,
+		white_enabled: false,
+		country_disabled: false,
+		deposit_enabled: true,
+		withdraw_enabled: true,
+		show_precision: "8",
+		weight: 99999,
+		quote_currency: true,
+		fee_type: "btc",
+		withdraw_min_amount: "0.01",
+		tags: "",
+		currency_code: "btc",
+		state: "online",
+		display_name: "BTC",
+		deposit_desc: "请勿向上述地址充值任何非 BTC 资产，否则资产将不可找回。!>_<!您充值至上述地址后，需要整个网络节点的确认，1次网络确认后到账，6次网络确认后可提币。!>_<!最小充值金额：0.001 BTC，小于最小金额的充值将不会上账且无法退回。!>_<!您的充值地址不会经常改变，可以重复充值；如有更改，我们会尽量通过网站公告或邮件通知您。!>_<!请务必确认电脑及浏览器安全，防止信息被篡改或泄露。",
+		withdraw_desc: "最小提币数量为：0.01BTC。!>_<!为保障资金安全，当您账户安全策略变更、密码修改、我们会对提币进行人工审核，请耐心等待工作人员电话或邮件联系。!>_<!请务必确认电脑及浏览器安全，防止信息被篡改或泄露。",
+		suspend_visible_desc: "",
+		suspend_deposit_desc: "",
+		suspend_withdraw_desc: ""
+	}
   ]
 }
 ```
